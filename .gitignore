@@ -1,0 +1,4 @@
+.DS_Store
+node_modules/
+# 1 GB of reference screenshots: kept locally, too big for git
+old-site/screenshots/
