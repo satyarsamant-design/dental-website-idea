@@ -36,6 +36,8 @@ Practice motto, used on the site: "Treating people, not just teeth."
 ## Operating Context
 
 - **Booking:** phone 212-355-2290 (primary); text 332-877-9299; online requests via iDentalCloud (`https://nyc.identalcloud.com/209NYCDental/Patient/_practice/1/Appointment`). Online submissions are requests, confirmed by staff, not instant bookings.
+- **One booking route (decided 2026-12-03):** every Book action on the site leads to a single on-brand booking page that explains what happens next (request → staff confirm), with Call as the equal alternative, then hands off to the iDentalCloud *Appointment* form. Marketing CTAs never link to the iDentalCloud *Registration* flow (new-patient paperwork belongs after booking).
+- **No after-hours line (decided 2026-12-03):** the site must never promise "24/7". Emergency content states the real same-day hours, the next opening, the $125 flat emergency exam fee (confirm current), and what to do after hours (ER guidance). Emergency hours on the old site (Mon–Thu to 5:30, Fri to 4:00, Sat/Sun to 2:30) conflict with office hours; confirm with the practice.
 - **Hours:** Mon–Thu 7:30 AM–6:30 PM; Fri 7:30 AM–5:00 PM; Sat 7:30 AM–3:00 PM; Sun 9:00 AM–3:00 PM.
 - **Location:** 209 East 56th St, 1st Floor (3rd Ave & 56th St). Subway: 4, 5, 6, N, R, W (Lexington Av/59th St) or E, F (Lexington Av/53rd St).
 - **Contact:** info@209nycdental.com; fax 646-430-8177.
