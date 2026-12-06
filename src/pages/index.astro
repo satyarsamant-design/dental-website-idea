@@ -3,6 +3,10 @@
 // Placeholders are worded as placeholders: no invented names, reviews or figures.
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
+import { Image } from 'astro:assets';
+// Section photographs: web-sized copies of image-placeholder/, made with sips (1600px, JPEG 85)
+const pics = import.meta.glob<{ default: ImageMetadata }>('../assets/sections/*.jpg', { eager: true });
+const pic = (slug: string) => pics[`../assets/sections/${slug}.jpg`].default;
 import { practice } from '../data/practice';
 
 const address = 'No. 42, 2nd Floor, 12th Main Road, Indiranagar, Bengaluru 560038';
@@ -12,19 +16,24 @@ const features = [
   { t: 'Same-day visits', d: 'For dental emergencies' },
 ];
 const steps = [
-  { n: '01', t: 'Book online', d: 'Pick a time that suits you, any day of the week.' },
-  { n: '02', t: 'Your check-up', d: 'A full exam and digital X-rays, explained as we go.' },
-  { n: '03', t: 'Your plan', d: 'Clear options and costs before any treatment.' },
+  { n: '01', t: 'Book online', d: 'Pick a time that suits you, any day of the week.', img: 'book-online', alt: 'A patient checking in with a smiling receptionist at the front desk' },
+  { n: '02', t: 'Your check-up', d: 'A full exam and digital X-rays, explained as we go.', img: 'your-check-up', alt: 'A dentist showing a patient in the chair a scan of her teeth on screen' },
+  { n: '03', t: 'Your plan', d: 'Clear options and costs before any treatment.', img: 'your-plan', alt: 'A dentist walking a patient through an X-ray on a monitor' },
 ];
 const care = [
-  { t: 'Checkups and cleanings', d: 'Exams and cleaning, twice a year.' },
-  { t: 'Dental implants', d: 'Permanent replacements for missing teeth.' },
-  { t: 'Clear aligners', d: 'Straighter teeth, without metal braces.' },
-  { t: 'Cosmetic dentistry', d: 'Whitening, veneers and bonding.' },
-  { t: 'Gum care', d: 'Treatment for gum disease.' },
-  { t: 'Emergency care', d: 'In pain? Seen the same day.' },
+  { t: 'Checkups and cleanings', d: 'Exams and cleaning, twice a year.', img: 'checkups-and-cleanings', alt: 'A patient relaxing while her teeth are cleaned' },
+  { t: 'Dental implants', d: 'Permanent replacements for missing teeth.', img: 'dental-implants', alt: 'A model of a dental implant with its crown, held in a gloved hand' },
+  { t: 'Clear aligners', d: 'Straighter teeth, without metal braces.', img: 'clear-aligners', alt: 'A clear aligner tray' },
+  { t: 'Cosmetic dentistry', d: 'Whitening, veneers and bonding.', img: 'cosmetic-dentistry', alt: 'A close-up of a bright, even smile' },
+  { t: 'Gum care', d: 'Treatment for gum disease.', img: 'gum-care', alt: 'A dentist checking the gums with a mirror and probe' },
+  { t: 'Emergency care', d: 'In pain? Seen the same day.', img: 'emergency-care', alt: 'A dentist reassuring a patient who is holding his jaw in pain' },
 ];
 const roles = ['General dentistry', 'Implants', 'Orthodontics', 'Periodontics'];
+const cases = [
+  { t: 'Whitening', img: 'whitening', alt: 'Teeth before and after whitening, labelled' },
+  { t: 'Veneers', img: 'veneers', alt: 'Upper and lower teeth before and after veneers' },
+  { t: 'Implants', img: 'implants', alt: 'Four views of a full mouth before and after implant treatment' },
+];
 const faqs = [
   { q: 'What happens at my first visit?', a: 'A full exam, digital X-rays, and a clear plan.' },
   { q: 'Do you take my insurance?', a: 'We accept most plans and check your benefits for you.' },
@@ -72,7 +81,7 @@ const faqs = [
       <div class="container">
         <h2 id="how-title" class="section__title">How it works <span class="soft">three simple steps</span></h2>
         <ol class="steps">
-          {steps.map((s) => <li class="card"><span class="steps__n">{s.n}</span><h3>{s.t}</h3><p>{s.d}</p></li>)}
+          {steps.map((s) => <li class="card card--media"><Image class="card__img" src={pic(s.img)} alt={s.alt} widths={[480, 800]} sizes="(min-width: 60rem) 30vw, 90vw" /><div class="card__body"><span class="steps__n">{s.n}</span><h3>{s.t}</h3><p>{s.d}</p></div></li>)}
         </ol>
       </div>
     </section>
@@ -81,7 +90,7 @@ const faqs = [
       <div class="container">
         <h2 id="care-title" class="section__title">Our services <span class="soft">for the whole family</span></h2>
         <ul class="grid-3">
-          {care.map((c) => <li class="card card--link"><a href="/services/"><h3>{c.t}</h3><p>{c.d}</p></a></li>)}
+          {care.map((c) => <li class="card card--link card--media"><a href="/services/"><Image class="card__img" src={pic(c.img)} alt={c.alt} widths={[480, 800]} sizes="(min-width: 60rem) 30vw, 90vw" /><div class="card__body"><h3>{c.t}</h3><p>{c.d}</p></div></a></li>)}
         </ul>
       </div>
     </section>
@@ -90,7 +99,7 @@ const faqs = [
       <div class="container">
         <h2 id="team-title" class="section__title">Our dentists <span class="soft">general and specialist</span></h2>
         <ul class="team">
-          {roles.map((r) => <li><div class="slot slot--portrait" role="img" aria-label="Photo to come"></div><h3>Dentist name</h3><p>{r}</p></li>)}
+          {roles.map((r, i) => <li><Image class="slot slot--portrait" src={pic(`dentist-${i + 1}`)} alt={`Portrait of a dentist, ${r.toLowerCase()}`} widths={[400, 700]} sizes="(min-width: 60rem) 22vw, 45vw" /><h3>Dentist name</h3><p>{r}</p></li>)}
         </ul>
       </div>
     </section>
@@ -99,7 +108,7 @@ const faqs = [
       <div class="container">
         <h2 id="reviews-title" class="section__title">Patient stories <span class="soft">reviews to come</span></h2>
         <ul class="grid-3">
-          {[1, 2, 3].map(() => <li class="card"><blockquote><p>A short patient review will go here, in their own words.</p></blockquote><p class="muted">Patient name, Google</p></li>)}
+          {[1, 2, 3].map((n) => <li class="card card--media"><Image class="card__img" src={pic(`patient-${n}`)} alt="A smiling patient" widths={[480, 800]} sizes="(min-width: 60rem) 30vw, 90vw" /><div class="card__body"><blockquote><p>A short patient review will go here, in their own words.</p></blockquote><p class="muted">Patient name, Google</p></div></li>)}
         </ul>
       </div>
     </section>
@@ -108,7 +117,7 @@ const faqs = [
       <div class="container">
         <h2 id="cases-title" class="section__title">Before and after <span class="soft">shared with permission</span></h2>
         <ul class="grid-3">
-          {['Whitening', 'Veneers', 'Implants'].map((t) => <li><div class="slot" role="img" aria-label="Before and after photo to come"></div><h3>{t}</h3></li>)}
+          {cases.map((c) => <li><Image class="slot slot--square" src={pic(c.img)} alt={c.alt} widths={[480, 800]} sizes="(min-width: 60rem) 30vw, 90vw" /><h3>{c.t}</h3></li>)}
         </ul>
       </div>
     </section>

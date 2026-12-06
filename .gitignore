@@ -10,3 +10,5 @@ dist/
 # Blender backup files and checker screenshots: regenerated locally
 *.blend1
 .hallmark/shots/
+# Original section photos (about 70 MB); the site uses the web-sized copies in src/assets/sections/
+image-placeholder/
