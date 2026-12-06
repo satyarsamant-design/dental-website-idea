@@ -1,0 +1,28 @@
+---
+import { practice, nav } from '../data/practice';
+---
+<header class="site-header">
+  <div class="container bar">
+    <a class="wordmark" href="/" aria-label="Home">Clinic Logo</a>
+    <nav class="bar__nav" aria-label="Main">
+      <ul class="bar__links">
+        {nav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="bar__actions">
+      <a class="bar__call" href={practice.phoneHref}>Call</a>
+      <a class="pill pill--light" href={practice.bookHref}>Book a visit</a>
+    </div>
+    <details class="menu">
+      <summary>Menu</summary>
+      <ul>
+        {nav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        <li><a href={practice.phoneHref}>Call {practice.phone}</a></li>
+      </ul>
+    </details>
+  </div>
+</header>
+<div class="callbar">
+  <a class="pill pill--ghost-dark" href={practice.phoneHref}>Call</a>
+  <a class="pill pill--dark" href={practice.bookHref}>Book a visit</a>
+</div>

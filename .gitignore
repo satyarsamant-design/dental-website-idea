@@ -4,3 +4,9 @@ node_modules/
 old-site/screenshots/
 .playwright-mcp/
 .impeccable/live/
+dist/
+.astro/
+.hallmark/screens/
+# Blender backup files and checker screenshots: regenerated locally
+*.blend1
+.hallmark/shots/

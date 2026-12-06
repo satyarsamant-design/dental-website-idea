@@ -1,0 +1,49 @@
+---
+// Hero panel: the 1887 lineage, counted up to today, each year with its own picture.
+// Facts from content/pages/our-history.md. 1887 and 1905 are period pictures of Manhattan (public domain,
+// Library of Congress via Wikimedia Commons), captioned as the city, never as the practice.
+import { Image } from 'astro:assets';
+import p1887 from '../assets/1887-lower-broadway.jpg';
+import p1905 from '../assets/1905-broadway.jpg';
+import p1995 from '../assets/1995-reception.jpg';
+import p2013 from '../assets/2013-dr-ahn.jpg';
+import pToday from '../assets/treatment-room.jpg';
+
+const rows = [
+  { year: '1887', text: 'Dr. Joseph Kuhn opens the practice', img: p1887, pos: '30% 50%', alt: 'An 1887 etching of the Produce Exchange on lower Broadway', cap: 'Lower Broadway, 1887. Etching, Library of Congress.' },
+  { year: '1905', text: 'Three offices with Dr. Relkin', img: p1905, pos: '50% 40%', alt: 'Broadway looking north through the theatre district, with a streetcar and crowds', cap: 'Broadway’s theatre district, about 1905. Library of Congress.' },
+  { year: '1995', text: 'East 56th Street, and an AIA award', img: p1995, pos: '22% 40%', alt: 'The reception desk at 209 East 56th Street under the lit 209 NYC Dental sign', cap: 'The reception at 209 East 56th Street.' },
+  { year: '2013', text: 'Implant and Invisalign specialists', img: p2013, pos: '72% 40%', alt: 'Dr. Ben Ahn beside an iTero scan of a patient’s teeth', cap: 'Dr. Ben Ahn, who joined in 2013.' },
+  { year: 'Today', text: '“Treating people, not just teeth.”', img: pToday, pos: '62% 45%', alt: 'A dentist reviews a 3D scan on the iTero screen beside a patient in the chair', cap: 'A treatment room today.' },
+];
+const last = rows.length - 1;
+---
+<div class="lineage" data-lineage data-settle>
+  <div class="lineage__count" aria-hidden="true"><span data-count>{new Date().getFullYear()}</span></div>
+  <ol class="lineage__rows" aria-label="Our history, 1887 to today">
+    {rows.map((r) => (
+      <li data-row><span class="lineage__year">{r.year}</span><span class="lineage__text">{r.text}</span></li>
+    ))}
+  </ol>
+  <figure class="lineage__photo">
+    <div class="photo lineage__frames">
+      {rows.map((r, i) => (
+        <Image
+          src={r.img}
+          widths={[480, 720, 1080]}
+          sizes="(min-width: 60rem) 24vw, 100vw"
+          alt={i === last ? r.alt : ''}
+          data-frame
+          data-alt={r.alt}
+          loading="eager"
+          fetchpriority={i === last ? 'high' : undefined}
+          style={`object-position: ${r.pos}`}
+        />
+      ))}
+    </div>
+    <figcaption class="lineage__caps" aria-live="polite">
+      {rows.map((r, i) => <span class:list={['lineage__cap', { 'is-current': i === last }]} data-cap>{r.cap}</span>)}
+    </figcaption>
+  </figure>
+  <button class="lineage__replay" type="button" data-replay hidden>Play again</button>
+</div>

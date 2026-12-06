@@ -1,0 +1,159 @@
+---
+// Landing page with generic dental copy for now; the practice's real text replaces it later.
+// Placeholders are worded as placeholders: no invented names, reviews or figures.
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import { practice } from '../data/practice';
+
+const address = 'No. 42, 2nd Floor, 12th Main Road, Indiranagar, Bengaluru 560038';
+const features = [
+  { t: 'Gentle care', d: 'At your own pace' },
+  { t: 'Modern clinic', d: 'Digital scans and X-rays' },
+  { t: 'Same-day visits', d: 'For dental emergencies' },
+];
+const steps = [
+  { n: '01', t: 'Book online', d: 'Pick a time that suits you, any day of the week.' },
+  { n: '02', t: 'Your check-up', d: 'A full exam and digital X-rays, explained as we go.' },
+  { n: '03', t: 'Your plan', d: 'Clear options and costs before any treatment.' },
+];
+const care = [
+  { t: 'Checkups and cleanings', d: 'Exams and cleaning, twice a year.' },
+  { t: 'Dental implants', d: 'Permanent replacements for missing teeth.' },
+  { t: 'Clear aligners', d: 'Straighter teeth, without metal braces.' },
+  { t: 'Cosmetic dentistry', d: 'Whitening, veneers and bonding.' },
+  { t: 'Gum care', d: 'Treatment for gum disease.' },
+  { t: 'Emergency care', d: 'In pain? Seen the same day.' },
+];
+const roles = ['General dentistry', 'Implants', 'Orthodontics', 'Periodontics'];
+const faqs = [
+  { q: 'What happens at my first visit?', a: 'A full exam, digital X-rays, and a clear plan.' },
+  { q: 'Do you take my insurance?', a: 'We accept most plans and check your benefits for you.' },
+  { q: 'Can I spread the cost of treatment?', a: 'Yes: payment plans and financing are available.' },
+];
+---
+<Base
+  title="Clinic name, dentists in Indiranagar, Bengaluru"
+  description="Modern, gentle dental care for the whole family in Indiranagar, Bengaluru. Open seven days; same-day emergency visits."
+>
+  <Header />
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <h1 id="hero-title" data-settle>Healthy smiles, <span class="hero__soft">gently done</span></h1>
+          <p class="hero__lead" data-settle>Get a personal check-up and treatment plan, explained step by step.</p>
+          <div class="hero__actions" data-settle>
+            <a class="pill pill--light" href={practice.bookHref}>Book a visit</a>
+            <a class="pill pill--glass" href="#how">How it works</a>
+          </div>
+        </div>
+        <div class="hero__media">
+          <figure class="print">
+            <div class="print__window">
+              <video data-hero-video muted loop playsinline preload="metadata" poster="/media/hero-smile-poster.jpg" aria-label="A veneer treatment, from stained teeth to a bright new smile">
+                <source src="/media/hero-smile.webm" type="video/webm" />
+                <source src="/media/hero-smile.mp4" type="video/mp4" />
+              </video>
+              <button class="pill print__toggle" type="button" data-video-toggle aria-pressed="false" hidden>Pause video</button>
+            </div>
+            <figcaption class="print__caption">
+              <strong>Smile makeovers are just the start.</strong>
+              <span>From checkups to implants, we care for every smile.</span>
+            </figcaption>
+          </figure>
+        </div>
+        <dl class="hero__features" data-settle>
+          {features.map((f) => <div><dt>{f.t}</dt><dd>{f.d}</dd></div>)}
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <h2 id="how-title" class="section__title">How it works <span class="soft">three simple steps</span></h2>
+        <ol class="steps">
+          {steps.map((s) => <li class="card"><span class="steps__n">{s.n}</span><h3>{s.t}</h3><p>{s.d}</p></li>)}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="services" aria-labelledby="care-title">
+      <div class="container">
+        <h2 id="care-title" class="section__title">Our services <span class="soft">for the whole family</span></h2>
+        <ul class="grid-3">
+          {care.map((c) => <li class="card card--link"><a href="/services/"><h3>{c.t}</h3><p>{c.d}</p></a></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="team-title">
+      <div class="container">
+        <h2 id="team-title" class="section__title">Our dentists <span class="soft">general and specialist</span></h2>
+        <ul class="team">
+          {roles.map((r) => <li><div class="slot slot--portrait" role="img" aria-label="Photo to come"></div><h3>Dentist name</h3><p>{r}</p></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--tint" aria-labelledby="reviews-title">
+      <div class="container">
+        <h2 id="reviews-title" class="section__title">Patient stories <span class="soft">reviews to come</span></h2>
+        <ul class="grid-3">
+          {[1, 2, 3].map(() => <li class="card"><blockquote><p>A short patient review will go here, in their own words.</p></blockquote><p class="muted">Patient name, Google</p></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="cases-title">
+      <div class="container">
+        <h2 id="cases-title" class="section__title">Before and after <span class="soft">shared with permission</span></h2>
+        <ul class="grid-3">
+          {['Whitening', 'Veneers', 'Implants'].map((t) => <li><div class="slot" role="img" aria-label="Before and after photo to come"></div><h3>{t}</h3></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-wrap">
+        <h2 id="faq-title" class="section__title">Questions <span class="soft">answered</span></h2>
+        <div class="faq">
+          {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" aria-labelledby="visit-title">
+      <div class="container closing__grid">
+        <div>
+          <h2 id="visit-title" class="closing__title">Ready for a healthier smile? <span class="hero__soft">Visit us.</span></h2>
+          <p class="hero__lead">{address}</p>
+          <div class="hero__actions">
+            <a class="pill pill--light" href={practice.bookHref}>Book a visit</a>
+            <a class="pill pill--glass" href={practice.phoneHref}>Call {practice.phone}</a>
+          </div>
+        </div>
+        <table class="hours">
+          <caption>Opening hours</caption>
+          <tbody>
+            <tr><th scope="row">Monday to Thursday</th><td>7:30 AM to 6:30 PM</td></tr>
+            <tr><th scope="row">Friday</th><td>7:30 AM to 5:00 PM</td></tr>
+            <tr><th scope="row">Saturday</th><td>7:30 AM to 3:00 PM</td></tr>
+            <tr><th scope="row">Sunday</th><td>9:00 AM to 3:00 PM</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer">
+      <p class="wordmark wordmark--dark">Clinic Logo</p>
+      <ul>
+        <li><a href={practice.phoneHref}>{practice.phone}</a></li>
+        <li><a href={practice.bookHref}>Book a visit</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <p class="footer__small">The information on this site is general and is not a substitute for advice from your dentist.</p>
+    </div>
+  </footer>
+</Base>
