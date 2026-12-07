@@ -64,13 +64,14 @@ a { color: inherit; }
 /* Hero: the studio backdrop, text left, the tooth right */
 .hero { position: relative; isolation: isolate; overflow: clip; min-height: 100dvh; color: var(--on-studio);
   background: radial-gradient(90% 80% at 82% 38%, var(--studio-light), transparent 70%), linear-gradient(105deg, var(--studio-deep) 0%, var(--studio) 55%, var(--studio-light) 100%); }
-.hero__grid { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); min-height: 100dvh; padding-top: calc(var(--nav-h) + var(--space-3xl)); }
-.hero__text { display: grid; align-content: start; gap: var(--space-lg); padding-left: var(--space-2xl); }
+.hero__grid { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: 1fr auto; align-content: start; padding-top: calc(var(--nav-h) + var(--space-3xl)); }
+/* Text and features sit beside the print: text from its top, features on its caption line */
+.hero__text { grid-area: 1 / 1; display: grid; align-content: start; gap: var(--space-lg); padding-left: var(--space-2xl); margin-top: var(--space-2xl); }
 .hero h1 { font-size: clamp(2.6rem, 3.4vw + 1rem, 4.6rem); line-height: 1.04; color: var(--on-studio); max-width: 12ch; overflow-wrap: break-word; min-width: 0; }
 .hero__soft { color: var(--on-studio-soft); }
 .hero__lead { font-size: var(--text-md); line-height: 1.55; color: var(--on-studio-soft); max-width: 34ch; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xs); }
-.hero__media { align-self: start; display: flex; justify-content: center; margin-top: calc(-1 * var(--space-xl)); }
+.hero__media { grid-area: 1 / 2 / 3 / 3; align-self: start; display: flex; justify-content: center; margin-top: calc(-1 * var(--space-xl)); }
 /* The print: a white card hung from two binder clips, the video in a recessed window, a caption below */
 .print { position: relative; width: max-content; margin: 0; padding: var(--space-md) var(--space-md) 0; background: var(--card); border-radius: 26px;
   box-shadow: 0 2px 4px var(--print-shadow-near), 0 36px 70px -24px var(--frame-shadow); }
@@ -83,7 +84,7 @@ a { color: inherit; }
 .print__caption { display: grid; gap: var(--space-2xs); max-width: calc(min(66dvh, 660px) * 9 / 16); padding: var(--space-md) var(--space-2xs) var(--space-lg); }
 .print__caption strong { font-weight: 500; font-size: var(--text-md); letter-spacing: -0.02em; color: var(--color-ink); }
 .print__caption span { font-size: var(--text-sm); color: var(--color-muted); }
-.hero__features { position: absolute; left: calc(var(--gutter) + var(--space-2xl)); bottom: var(--space-2xl); display: flex; margin: 0; }
+.hero__features { grid-area: 2 / 1; align-self: end; display: flex; margin: 0 0 calc(var(--space-lg) + 36px); padding-left: var(--space-2xl); }
 .hero__features > div { padding-inline: var(--space-lg); border-left: 1px solid var(--on-studio-faint); }
 .hero__features > div:first-child { padding-left: 0; border-left: 0; }
 .hero__features dt { font-size: var(--text-sm); color: var(--on-studio); }
@@ -159,8 +160,9 @@ a { color: inherit; }
 
   .hero, .hero__grid { min-height: 0; }
   .hero__grid { grid-template-columns: minmax(0, 1fr); padding-top: calc(var(--nav-h) + var(--space-2xl)); }
-  .hero__text { padding-left: 0; }
-  .hero__features { position: static; flex-wrap: wrap; row-gap: var(--space-md); margin-block: var(--space-xl); }
+  .hero__text, .hero__media, .hero__features { grid-area: auto; }
+  .hero__text { padding-left: 0; margin-top: 0; }
+  .hero__features { padding-left: 0; flex-wrap: wrap; row-gap: var(--space-md); margin-block: var(--space-xl); }
   .print { margin-block: var(--space-2xl); }
   .print__window { height: auto; width: min(76vw, 340px); }
   .print__caption { max-width: min(76vw, 340px); }
